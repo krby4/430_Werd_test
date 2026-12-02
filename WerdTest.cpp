@@ -39,6 +39,14 @@ TEST(WerdTest, distance_empty) {
   Werd game("Secret");
   ASSERT_EQ( 6, game.distance("") );
 }
+TEST(WerdTest, empty_name_true) {
+  Werd game("");
+  ASSERT_EQ( true, game.guess("") );
+}
+TEST(WerdTest, empty_name_false) {
+  Werd game("");
+  ASSERT_EQ( false, game.guess("") );
+}
 TEST(WerdTest, distance_numbers) {
   Werd game("1");
   ASSERT_EQ( 1, game.distance("2") );
